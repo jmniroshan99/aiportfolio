@@ -5,6 +5,7 @@ import App from './App';
 import './styles/index.css';
 import './styles/media.css';
 import './styles/skills.css';
+import './styles/upgrade.css';
 
 const root = document.getElementById('root')!;
 const app = <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>;

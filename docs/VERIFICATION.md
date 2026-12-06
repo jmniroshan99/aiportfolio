@@ -1,3 +1,5 @@
+> Historical notes from the previous edition. See [UPGRADE_NOTES.md](UPGRADE_NOTES.md) for the 6 December 2026 upgrade and current verification.
+
 # Verification — 23 October 2026
 
 ## User flow

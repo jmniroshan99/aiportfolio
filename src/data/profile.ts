@@ -6,12 +6,14 @@ export const profile = {
   phone: '+94 71 188 6467',
   telephone: '+94711886467',
   github: 'https://github.com/jmniroshan99',
-  linkedin: 'https://linkedin.com/in/jm-niroshan-891b71ab',
-  currentPortfolio: 'https://jmniroshanhealthit.netlify.app',
-  cv: '/cv/JM_Niroshan_Full_Stack_CV.pdf',
+  linkedin: 'https://linkedin.com/in/jm-niroshan',
+  currentPortfolio: 'https://jmniroshanai.netlify.app',
+  cv: '/cv/JM_Niroshan_AI_Full_Stack_Developer_CV.pdf',
   healthCv: '/cv/JM_Niroshan_Digital_Health_CV.pdf',
   softwareCv: '/cv/JM_Niroshan_Software_Developer_CV.pdf',
-  intro: 'I’m JM Niroshan, a Health Information and Communication Technology undergraduate building full-stack applications, exploring AI integration, and developing digital health solutions.',
+  intro: 'I am a Health Information and Communication Technology undergraduate passionate about building modern web applications, mobile solutions, AI-assisted healthcare systems and cloud-powered digital experiences.',
+  availability: 'Open to internships and entry-level software development opportunities.',
+  specializations: ['Full Stack Development', 'Digital Health', 'Mobile Application Development', 'AI', 'Cloud Computing'],
 } as const;
 
 export const navigation = [
@@ -19,6 +21,8 @@ export const navigation = [
   { id: 'about', label: 'About' },
   { id: 'expertise', label: 'Tech skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'research', label: 'Research' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ] as const;
@@ -42,7 +46,7 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: 'Web development', icon: 'web', featured: true,
+    name: 'Frontend development', icon: 'web', featured: true,
     description: 'Responsive web applications built around reusable components, clear navigation, and practical user workflows.',
     sets: [{ level: 'project', skills: ['React.js', 'TypeScript', 'JavaScript', 'Vite', 'HTML5', 'CSS3', 'Responsive UI'] }],
     applications: ['Reusable components, responsive layouts, and accessible navigation.', 'Form validation, theme systems, and API-connected dashboards.'],
@@ -61,7 +65,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Backend & API development', icon: 'api',
     description: 'Connecting application interfaces to server-side logic, authenticated APIs, and workflow operations.',
-    sets: [{ level: 'project', skills: ['Java', 'Spring Boot', 'REST APIs', 'API integration', 'Supabase Edge Functions'] }],
+    sets: [{ level: 'project', skills: ['Java', 'Spring Boot', 'PHP', 'REST APIs', 'API integration', 'Supabase Edge Functions'] }],
     applications: ['Frontend-to-backend integration and role-aware application workflows.', 'Patient, visit, queue, vehicle, and policy operations.'],
     projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }],
   },
@@ -76,18 +80,19 @@ export const skillGroups: SkillGroup[] = [
     name: 'AI integration & digital health', icon: 'ai',
     description: 'Connecting my healthcare background with AI fundamentals and responsible clinical-support research.',
     sets: [
-      { level: 'foundation', skills: ['Python', 'AI / ML fundamentals', 'EHR & CDSS workflows', 'FHIR R4 concepts'] },
-      { level: 'learning', skills: ['Predictive analytics', 'Explainable AI concepts', 'CKD decision-support integration', 'FHIR R4 mapping'] },
+      { level: 'foundation', skills: ['EHR & CDSS workflows', 'FHIR R4 concepts', 'Healthcare data privacy'] },
+      { level: 'learning', skills: ['Python', 'Machine learning fundamentals', 'Explainable AI research', 'CKD decision-support integration', 'FHIR R4 mapping'] },
     ],
     applications: ['Exploring clinician-support workflows and healthcare data interoperability.', 'Keeping research, implementation, and validation limits clear.'],
     projects: [{ label: 'GovCare research scope', href: '/projects/govcare#research' }],
   },
   {
-    name: 'Development tools & practices', icon: 'tools',
+    name: 'Cloud & DevOps', icon: 'tools',
     description: 'A practical workflow for version control, API testing, debugging, and repeatable development.',
     sets: [
-      { level: 'project', skills: ['Git', 'GitHub', 'Postman', 'npm', 'Flutter tooling', 'Debugging', 'Validation', 'Workflow design'] },
+      { level: 'project', skills: ['Git', 'GitHub', 'Netlify', 'Postman', 'npm', 'Flutter tooling', 'Debugging'] },
       { level: 'foundation', skills: ['Docker basics', 'Notification architecture (FCM)'] },
+      { level: 'learning', skills: ['Google Kubernetes Engine', 'AWS'] },
     ],
     applications: ['API checks, Git-based changes, and systematic debugging.', 'Build verification and diagnosing startup or loading issues.'],
     projects: [{ label: 'This portfolio', href: '/projects/portfolio' }, { label: 'FIHST Inventory', href: '/projects/fihst' }],
@@ -96,13 +101,8 @@ export const skillGroups: SkillGroup[] = [
 
 export const education = {
   period: '2023 — 2027',
-  title: 'B.H.Sc. (Hons) in Health Information and Communication Technology',
+  title: 'Bachelor of Health Science Honours in Health Information and Communication Technology',
   institution: 'Gampaha Wickramarachchi University of Indigenous Medicine',
   status: 'Undergraduate · Expected completion 2027',
 };
 
-export const certifications = [
-  { title: 'Healthcare Data Security, Privacy, and Compliance', provider: 'Johns Hopkins University', platform: 'Coursera', year: '2026' },
-  { title: 'Introduction to Healthcare', provider: 'Stanford Online', platform: 'Coursera', year: '2026' },
-  { title: 'Medical Terminology I', provider: 'Rice University', platform: 'Coursera', year: '2026' },
-];

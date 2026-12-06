@@ -16,4 +16,6 @@ coverage/
 !.env.sample
 *.log
 .DS_Store
-Thumbs.db
+Thumbs.db.tools/
+tmp/
+.prerender/

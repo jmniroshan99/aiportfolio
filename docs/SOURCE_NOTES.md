@@ -1,3 +1,5 @@
+> Historical notes from the previous edition. See [UPGRADE_NOTES.md](UPGRADE_NOTES.md) for the 6 December 2026 upgrade and current verification.
+
 # Source and scope notes
 
 Prepared 23 October 2026. The supplied CVs and the explicitly requested professional positioning are the personal-content authority.

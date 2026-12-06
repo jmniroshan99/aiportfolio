@@ -21,7 +21,7 @@ export default function Contact() {
     const name = String(fields.get('name') ?? '').trim();
     const email = String(fields.get('email') ?? '').trim();
     const message = String(fields.get('message') ?? '').trim();
-    if (!name || !message) { setStatus('error'); return; }
+    if (!name || message.length < 10) { setStatus('error'); return; }
     const subject = String(fields.get('subject') ?? 'Project enquiry');
     if (!hostedForm) {
       const body = `Hi Niroshan,\n\n${message}\n\n${name}\n${email}`;
@@ -41,14 +41,14 @@ export default function Contact() {
     } catch { setStatus('error'); }
   }
   return <section id="contact" className="section contact-section"><div className="container">
-    <div className="section-heading"><span className="eyebrow">05 / LET’S CONNECT</span><h2>Good things start<br/>with a conversation<span>.</span></h2></div>
+    <div className="section-heading"><span className="eyebrow">07 / LET’S CONNECT</span><h2>Good things start<br/>with a conversation<span>.</span></h2></div>
     <div className="contact-layout"><div className="contact-info"><p className="contact-intro">Have a project in mind, an internship opportunity, or an idea worth exploring? I’d love to hear about it.</p><a className="email-link" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={23}/></a>
       <div className="contact-meta"><a href={`tel:${profile.telephone}`}><Phone size={17}/>{profile.phone}</a><span><MapPin size={17}/>{profile.location}</span></div>
       <div className="contact-social"><a href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={17}/>GitHub<ArrowUpRight size={15}/></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17}/>LinkedIn<ArrowUpRight size={15}/></a><button type="button" onClick={copyEmail}>{copied ? <Check size={17}/> : <Copy size={17}/>} {copied ? 'Email copied' : 'Copy email'}</button></div>
       <p className="sr-only" role="status">{copied ? 'Email address copied to clipboard.' : ''}</p>{copyError && <p className="form-feedback">Copy is unavailable here. Select the email address above or open your email app.</p>}
-      <div className="cv-box"><span className="eyebrow">A CLOSER LOOK</span><a href={profile.cv} download>Full-stack developer CV <ArrowDownToLine size={17}/></a><a href={profile.healthCv} download>Digital health CV <ArrowDownToLine size={17}/></a></div>
+      <div className="cv-box"><span className="eyebrow">A CLOSER LOOK</span><a href={profile.cv} download>Latest AI Full Stack Developer CV <ArrowDownToLine size={17}/></a><a href={profile.healthCv} download>Digital health CV · Earlier edition <ArrowDownToLine size={17}/></a></div>
     </div>
-    <form className="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} onChange={() => { if (status === 'prepared') { setStatus('idle'); setDraft(null); } }}>
+    <form className="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} onChange={() => { if (status !== 'loading') { setStatus('idle'); setDraft(null); } }}>
       <div className="form-heading"><Mail size={19}/><h3>{hostedForm ? 'Send a message' : 'Compose an email'}</h3></div><p className="form-explainer">{hostedForm ? 'Send your enquiry using the contact form.' : 'Prepare a draft, then open it in your email app. You review and send it.'}</p>
       <input type="hidden" name="form-name" value="contact"/><div hidden><label>Leave this empty<input name="bot-field" tabIndex={-1} autoComplete="off"/></label></div>
       <div className="form-row"><label>Your name<input name="name" autoComplete="name" placeholder="Alex Morgan" required maxLength={100}/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="alex@example.com" required maxLength={200}/></label></div>
