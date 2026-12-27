@@ -1,6 +1,6 @@
 ﻿# JM Niroshan - AI Full Stack Developer Portfolio
 
-An upgrade of the existing React, TypeScript, and Vite portfolio. It includes five project case studies, searchable project filters, persistent dark/light themes, a learning dashboard, completed certifications, digital-health research, leadership, and the latest supplied CV.
+An upgrade of the existing React, TypeScript, and Vite portfolio. It includes seven project case studies, searchable project filters, persistent dark/light themes, a learning dashboard, completed certifications, digital-health research, leadership, and the latest supplied CV.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Add courses and certificates through `development.ts`; their UI is shared. Only 
 
 Each project has overview, problem/solution, contributions, features, stack, status, screenshots, and planned improvements. Architecture is visualized where documented. Missing repository/demo links are disclosed rather than fabricated. Add verified `repo` and `live` values in `projects.ts` to enable their buttons.
 
-Routes: `/`, `/projects/govcare/`, `/projects/tenuli/`, `/projects/insuredrive/`, `/projects/fihst/`, `/projects/portfolio/`, `/thank-you/`. Unknown pages return a prerendered 404 document.
+Routes: `/`, `/projects/govcare/`, `/projects/jmsaveit/`, `/projects/nurseflow/`, `/projects/tenuli/`, `/projects/insuredrive/`, `/projects/fihst/`, `/projects/portfolio/`, `/thank-you/`. Unknown pages return a prerendered 404 document.
 
 ## CV and assets
 

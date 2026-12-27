@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const routes = ['', 'projects/govcare/', 'projects/tenuli/', 'projects/portfolio/', 'projects/insuredrive/', 'projects/fihst/', 'thank-you/'];
+const routes = ['', 'projects/govcare/', 'projects/jmsaveit/', 'projects/nurseflow/', 'projects/tenuli/', 'projects/portfolio/', 'projects/insuredrive/', 'projects/fihst/', 'thank-you/'];
 const pages = new Map();
 for (const route of routes) {
   const html = await readFile(resolve('dist', route, 'index.html'), 'utf8');
@@ -36,7 +36,10 @@ for (const name of ['JM_Niroshan_AI_Full_Stack_Developer_CV.pdf', 'JM_Niroshan_F
 assert((await stat('dist/social-preview.png')).size > 1000);
 assert((await stat('dist/fonts/manrope-latin-wght-normal.woff2')).size > 1000);
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-assert.equal((sitemap.match(/<url>/g) || []).length, 6, 'Expected home and five project pages in sitemap');
+for (const route of routes.filter(route => route !== 'thank-you/')) {
+  assert(sitemap.includes('/' + route + '</loc>'), 'Missing sitemap entry for /' + route);
+}
+assert.equal((sitemap.match(/<url>/g) || []).length, routes.length - 1, 'Unexpected sitemap size');
 assert((await readFile('dist/robots.txt', 'utf8')).includes('/sitemap.xml'));
 assert((await readFile('dist/404.html', 'utf8')).includes('content="noindex"'));
 console.log(`Build verified: ${routes.length} rendered routes, ${refs.size} local links/assets and anchors, four PDFs, structured data, sitemap, robots and 404.`);

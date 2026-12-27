@@ -9,7 +9,7 @@ export default function TechnicalSkills() {
   return <section id="expertise" className="section technical-skills" aria-labelledby="technical-skills-title">
     <div className="container">
       <div className="section-heading heading-inline">
-        <div><span className="eyebrow">03 / TECHNICAL SKILLS</span><h2 id="technical-skills-title">Web. Mobile.<br/>The stack behind the work<span>.</span></h2></div>
+        <div><span className="eyebrow">03 / TECHNICAL SKILLS</span><h2 id="technical-skills-title">Web. Mobile. Desktop.<br/>The stack behind the work<span>.</span></h2></div>
         <p>From responsive interfaces to APIs and data—skills developed through practical projects and continued learning.</p>
       </div>
       <div className="skill-legend" aria-label="How skill experience is described">

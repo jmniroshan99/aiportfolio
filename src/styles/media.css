@@ -31,6 +31,10 @@
 .supplied-project-layout { display: flex; align-items: center; justify-content: center; gap: 27px; min-width: 0; flex: 1; }
 .supplied-project .browser-window { width: 100%; max-width: 100%; }
 .supplied-project.visual-govcare:not(.visual-large) .browser-window { max-width: 400px; }
+@media (min-width: 761px) {
+  .visual-jmsaveit:not(.visual-large) .browser-window { max-width: 450px; }
+  .visual-nurseflow:not(.visual-large) .browser-window { max-width: 440px; }
+}
 .supplied-project .screenshot-phone { width: 110px; border-radius: 17px; padding: 4px; }
 .supplied-project .screenshot-phone .supplied-image { border-radius: 12px; }
 .screenshot-summary { max-width: 225px; }

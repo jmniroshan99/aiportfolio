@@ -31,7 +31,7 @@ try {
       await settleImages(page);
       assert.equal(await page.locator('h1').count(),1);
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
-      assert.equal(await page.locator('.project-card').count(),5);
+      assert.equal(await page.locator('.project-card').count(),7);
       const layout = await overflow(page);
       assert(layout.scroll<=width, `Overflow ${JSON.stringify(layout)}`);
       const clipped = await page.locator('.project-card').evaluateAll(cards=>cards.filter(card=>card.querySelector('.project-body').getBoundingClientRect().bottom > card.getBoundingClientRect().bottom + 1).map(card=>card.querySelector('h3').innerText));
@@ -50,17 +50,23 @@ try {
       }
       // Combined search/category filtering and empty state.
       await page.getByRole('button',{name:'Full Stack',exact:true}).click();
-      assert.equal(await page.locator('.project-card').count(),3);
+      assert.equal(await page.locator('.project-card').count(),5);
       await page.getByRole('searchbox',{name:'Search projects',exact:true}).fill('Spring Boot');
       assert.equal(await page.locator('.project-card').count(),1);
       assert.match(await page.locator('.project-card h3').innerText(),/GovCare/);
       await page.getByRole('searchbox',{name:'Search projects',exact:true}).fill('does-not-exist');
       assert.equal(await page.locator('.project-card').count(),0);
       await page.getByRole('button',{name:'Show all projects',exact:true}).click();
-      assert.equal(await page.locator('.project-card').count(),5);
+      assert.equal(await page.locator('.project-card').count(),7);
       await page.getByRole('button',{name:'Mobile Applications',exact:true}).click();
       assert.equal(await page.locator('.project-card').count(),2);
       await page.getByRole('button',{name:'AI & Healthcare',exact:true}).click();
+      assert.equal(await page.locator('.project-card').count(),2);
+      assert.equal(await page.getByRole('link',{name:'Read NurseFlow case study'}).count(),1);
+      await page.getByRole('button',{name:'Desktop Applications',exact:true}).click();
+      assert.deepEqual(await page.locator('.project-card h3').allTextContents(),['JMSaveIt']);
+      assert.equal(await page.getByRole('link',{name:'Read JMSaveIt case study'}).getAttribute('href'),'/projects/jmsaveit');
+      await page.getByRole('searchbox',{name:'Search projects',exact:true}).fill('FFmpeg');
       assert.equal(await page.locator('.project-card').count(),1);
       // Interactive research and expandable skill applications.
       await page.locator('.research-stage').nth(2).click();
@@ -106,7 +112,7 @@ try {
       const download=await downloadEvent;
       assert.equal(download.suggestedFilename(),'JM_Niroshan_AI_Full_Stack_Developer_CV.pdf');
       const bytes=await readFile(await download.path());assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
-      for (const id of ['govcare','tenuli','insuredrive','fihst','portfolio']) {
+      for (const id of ['govcare','jmsaveit','nurseflow','tenuli','insuredrive','fihst','portfolio']) {
         const res=await page.goto(`${base}/projects/${id}/`,{waitUntil:'networkidle'});
         assert.equal(res.status(),200);
         assert.equal(await page.locator('h1').count(),1);

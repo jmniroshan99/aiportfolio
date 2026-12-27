@@ -28,7 +28,7 @@ export const navigation = [
 ] as const;
 
 export const skillLevels = {
-  project: { label: 'Project experience', description: 'Used in this portfolio or in project work described in my CV.' },
+  project: { label: 'Project experience', description: 'Used in projects featured here or in my CV.' },
   foundation: { label: 'Foundational knowledge', description: 'Part of my toolkit, with practical depth still developing.' },
   learning: { label: 'Research & ongoing learning', description: 'Topics I am exploring and developing further.' },
 } as const;
@@ -48,9 +48,9 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Frontend development', icon: 'web', featured: true,
     description: 'Responsive web applications built around reusable components, clear navigation, and practical user workflows.',
-    sets: [{ level: 'project', skills: ['React.js', 'TypeScript', 'JavaScript', 'Vite', 'HTML5', 'CSS3', 'Responsive UI'] }],
+    sets: [{ level: 'project', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Vite', 'HTML5', 'CSS3', 'Responsive UI'] }],
     applications: ['Reusable components, responsive layouts, and accessible navigation.', 'Form validation, theme systems, and API-connected dashboards.'],
-    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'This portfolio', href: '/projects/portfolio' }],
+    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'NurseFlow', href: '/projects/nurseflow' }, { label: 'This portfolio', href: '/projects/portfolio' }],
   },
   {
     name: 'Mobile & cross-platform', icon: 'mobile', featured: true,
@@ -65,14 +65,14 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Backend & API development', icon: 'api',
     description: 'Connecting application interfaces to server-side logic, authenticated APIs, and workflow operations.',
-    sets: [{ level: 'project', skills: ['Java', 'Spring Boot', 'PHP', 'REST APIs', 'API integration', 'Supabase Edge Functions'] }],
-    applications: ['Frontend-to-backend integration and role-aware application workflows.', 'Patient, visit, queue, vehicle, and policy operations.'],
-    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }],
+    sets: [{ level: 'project', skills: ['Java', 'Spring Boot', 'Node.js', 'NestJS', 'PHP', 'REST APIs', 'API integration', 'Supabase Edge Functions'] }],
+    applications: ['Frontend-to-backend integration and role-aware application workflows.', 'Patient, visit, queue, vehicle, and policy operations.', 'Starting a local NestJS API from a C# Windows desktop app.'],
+    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }, { label: 'JMSaveIt', href: '/projects/jmsaveit' }],
   },
   {
     name: 'Databases & secure access', icon: 'database',
     description: 'Relational data, authentication, file storage, and permissions that follow the application workflow.',
-    sets: [{ level: 'project', skills: ['PostgreSQL', 'SQL', 'Supabase Auth', 'Supabase Storage', 'Row-level security (RLS)', 'Role-based access (RBAC)', 'Schema migrations'] }],
+    sets: [{ level: 'project', skills: ['PostgreSQL', 'SQLite', 'SQL', 'Better Auth', 'Supabase Auth', 'Supabase Storage', 'Row-level security (RLS)', 'Role-based access (RBAC)', 'Schema migrations'] }],
     applications: ['Relational schema changes, access rules, and document workflows.', 'Separate visit/queue identifiers and support for multiple patient tokens.'],
     projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }],
   },
@@ -84,7 +84,7 @@ export const skillGroups: SkillGroup[] = [
       { level: 'learning', skills: ['Python', 'Machine learning fundamentals', 'Explainable AI research', 'CKD decision-support integration', 'FHIR R4 mapping'] },
     ],
     applications: ['Exploring clinician-support workflows and healthcare data interoperability.', 'Keeping research, implementation, and validation limits clear.'],
-    projects: [{ label: 'GovCare research scope', href: '/projects/govcare#research' }],
+    projects: [{ label: 'GovCare research scope', href: '/projects/govcare#research' }, { label: 'NurseFlow', href: '/projects/nurseflow' }],
   },
   {
     name: 'Cloud & DevOps', icon: 'tools',

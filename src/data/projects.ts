@@ -1,11 +1,11 @@
-export type ProjectId = 'govcare' | 'tenuli' | 'portfolio' | 'insuredrive' | 'fihst';
-export type ProjectFilter = 'all' | 'fullstack' | 'web' | 'mobile' | 'health';
+export type ProjectId = 'govcare' | 'jmsaveit' | 'nurseflow' | 'tenuli' | 'portfolio' | 'insuredrive' | 'fihst';
+export type ProjectFilter = 'all' | 'fullstack' | 'web' | 'mobile' | 'desktop' | 'health';
 export interface StudySection { id: string; title: string; paragraphs?: string[]; items?: string[] }
 export interface Project {
   id: ProjectId; number: string; name: string; title: string; category: string;
   summary: string; status: string; role: string; stack: string[];
   filters: ProjectFilter[]; sections: StudySection[];
-  repo?: string; live?: string; reference?: string;
+  repo?: string; live?: string; download?: string; reference?: string;
 }
 
 export const filters: { id: ProjectFilter; label: string }[] = [
@@ -14,6 +14,7 @@ export const filters: { id: ProjectFilter; label: string }[] = [
   { id: 'health', label: 'AI & Healthcare' },
   { id: 'web', label: 'Web Applications' },
   { id: 'mobile', label: 'Mobile Applications' },
+  { id: 'desktop', label: 'Desktop Applications' },
 ];
 
 export const projects: Project[] = [
@@ -39,7 +40,71 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'tenuli', number: '02', name: 'Tenuli Auto Care',
+    id: 'jmsaveit', number: '02', name: 'JMSaveIt',
+    title: 'Video and Audio Downloader for Windows', category: 'FULL-STACK / WINDOWS DESKTOP',
+    summary: 'Paste a link, choose a video resolution or MP3 audio, and follow the download in real time. JMSaveIt processes media on your PC without an account.',
+    status: 'Windows 10 & 11 · 64-bit', role: 'Full-stack development, media processing & Windows packaging',
+    stack: ['React 19', 'NestJS', 'C#', 'FFmpeg', 'TypeScript', 'Node.js 24', 'SQLite', 'WebView2', 'yt-dlp'],
+    filters: ['fullstack', 'desktop'],
+    sections: [
+      { id: 'overview', title: 'From web app to Windows installer', paragraphs: [
+        'I started JMSaveIt as a web application. For the Windows version, I wanted people to paste their first link without installing Node.js or setting up a database.',
+        'I built a C# Windows Forms application that starts the NestJS backend automatically and displays the React interface in Microsoft Edge WebView2. I packaged it with Inno Setup so the user only needs to run the Windows installer.',
+      ] },
+      { id: 'features', title: 'Choosing what to save', items: [
+        'Paste a link to inspect available formats before starting a download.',
+        'Pick a video resolution and format, or extract the audio and convert it to MP3.',
+        'Track progress in Current downloads and switch between light and dark themes.',
+      ] },
+      { id: 'architecture', title: 'How the desktop app works', paragraphs: [
+        'The React and TypeScript interface calls a local NestJS REST API running on Node.js 24 with Express and RxJS. SQLite stores desktop data on the PC.',
+        'The backend uses yt-dlp to find available streams and download the selection. FFprobe inspects the media and FFmpeg handles conversion.',
+      ] },
+      { id: 'development', title: 'Shared web and desktop code', paragraphs: [
+        'I built the interface with Vite, Tailwind CSS, Radix UI and Lucide React. React Router handles navigation, TanStack Query manages API data, and React Hook Form and Zod validate input.',
+        'The cloud version uses Supabase, PostgreSQL and Supabase Storage, with optional Upstash Redis. My development and deployment tools include Git, GitHub, npm, Docker, Netlify and serverless functions. I use Vitest, Playwright and ESLint for testing and code quality.',
+      ] },
+      { id: 'sources', title: 'Recognized links', paragraphs: [
+        'JMSaveIt recognizes links from YouTube, Instagram, TikTok, Facebook, X, Reddit, Vimeo, Twitch, SoundCloud and Dailymotion.',
+        'Only download content you own or have permission to download. Each platform’s restrictions determine which files and formats are available.',
+      ] },
+    ],
+  },
+  {
+    id: 'nurseflow', number: '03', name: 'NurseFlow',
+    title: 'Nursing Duty Rosters and Attendance', category: 'FULL-STACK / DIGITAL HEALTH',
+    summary: 'Ward sisters plan monthly rosters, administrators review coverage, and nurses check shifts and request leave. QR staff IDs connect attendance to published duties.',
+    status: 'Version 2.1', role: 'Full-stack development & roster workflow design',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Better Auth', 'React', 'Node.js 24', 'Netlify Database'],
+    filters: ['fullstack', 'web', 'health'],
+    sections: [
+      { id: 'overview', title: 'Planning a month on the ward', paragraphs: [
+        'I built NurseFlow around the handoff between planning a shift and recording who worked it. A ward sister can draft the monthly schedule, review gaps in coverage and submit changes. Nurses see their published duties, attendance and leave requests in their own accounts.',
+        'The dashboard filters by hospital, ward and month. It shows who is on duty today, pending leave requests and rostered hours by calendar day.',
+      ] },
+      { id: 'rules', title: 'From draft to publication', items: [
+        'Configure shift times, staffing levels, required skills, grade limits and holidays for each ward.',
+        'Generate a draft, check coverage and edit assignments before submitting the roster.',
+        'Require an administrator to verify the applicable rules before approval and publication. Each published assignment retains the rule version used.',
+      ] },
+      { id: 'attendance', title: 'QR attendance and leave', paragraphs: [
+        'An administrator can issue a printable QR card or a digital ID for a staff member. A ward sister scans the code, checks the person’s name and ward, then confirms check-in or check-out against a published duty. The code identifies the staff record without granting account access.',
+        'Nurses can request leave directly. Ward sisters can review requests, and staff cannot approve their own leave.',
+      ] },
+      { id: 'reporting', title: 'When a shift crosses midnight', paragraphs: [
+        'A night shift from 7 pm on 31 December to 7 am on 1 January spans two reporting years. NurseFlow uses Sri Lanka time to count five hours in December and seven in January while keeping a single duty on the roster.',
+      ] },
+      { id: 'architecture', title: 'Accounts and roster data', paragraphs: [
+        'I used the Next.js App Router and Better Auth with one PostgreSQL database for accounts, wards, rosters and attendance. Roles limit staff access by hospital and ward.',
+        'The Windows launcher starts local PostgreSQL and applies migrations. The hosted configuration uses Netlify Database. An importer brings earlier PostgreSQL records forward and flags duties with missing shift times for review.',
+      ] },
+      { id: 'commands', title: 'Sinhala and English commands', paragraphs: [
+        'Built-in Sinhala and English presets support roster commands without an external AI service. The command line also lets a planner preview a monthly roster or a shift replacement before confirming the draft.',
+      ] },
+    ],
+  },
+  {
+    id: 'tenuli', number: '04', name: 'Tenuli Auto Care',
     title: 'Automotive Service Center & Rental Management System', category: 'FULL-STACK / BUSINESS OPERATIONS',
     summary: 'A connected workspace for workshop repairs, billing, rentals, fleet records, and day-to-day business costs.',
     status: 'Live deployment · 2026', role: 'Full-stack development & deployment',
@@ -57,7 +122,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'insuredrive', number: '03', name: 'InsureDrive', title: 'Vehicle Insurance & Fleet Management', category: 'CROSS-PLATFORM / OPERATIONS',
+    id: 'insuredrive', number: '05', name: 'InsureDrive', title: 'Vehicle Insurance & Fleet Management', category: 'CROSS-PLATFORM / OPERATIONS',
     summary: 'A Sri Lanka-focused platform for policy records, renewals, compliance dates, and evolving fleet workflows.',
     status: 'Project development', role: 'Application workflows & data integration',
     stack: ['Flutter Web', 'Dart', 'Supabase', 'PostgreSQL', 'RLS', 'Edge Functions'], filters: ['fullstack', 'web', 'mobile'], repo: 'https://github.com/jmniroshan99/insuranceapp',
@@ -72,7 +137,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'fihst', number: '04', name: 'FIHST Inventory', title: 'QR-Based Inventory Management', category: 'CROSS-PLATFORM / INVENTORY',
+    id: 'fihst', number: '06', name: 'FIHST Inventory', title: 'QR-Based Inventory Management', category: 'CROSS-PLATFORM / INVENTORY',
     summary: 'Making item identification and stock workflows more straightforward with QR-enabled interfaces.',
     status: 'Project development', role: 'Inventory workflows & debugging',
     stack: ['Flutter', 'Dart', 'QR identification', 'Responsive UI'], filters: ['mobile'],
@@ -87,7 +152,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'portfolio', number: '05', name: 'AI Developer Portfolio',
+    id: 'portfolio', number: '07', name: 'AI Developer Portfolio',
     title: 'Personal Brand and Project Showcase', category: 'WEB / DESIGN ENGINEERING',
     summary: 'A considered home for my work: accessible interfaces, two complete themes, and project stories with technical substance.',
     status: 'Live portfolio - 2026', role: 'Personal portfolio & content direction',
@@ -97,7 +162,7 @@ export const projects: Project[] = [
       { id: 'overview', title: 'A portfolio with a clear point of view.', paragraphs: ['This portfolio builds on my existing React, TypeScript, and Vite application, connecting full-stack, mobile, cloud learning, and digital health work in one recruiter-friendly experience.', 'The existing routing, supplied project assets, theme preference, static prerendering, and contact paths are preserved. Shared components and centralized content files keep future updates straightforward.'] },
       { id: 'problem', title: 'Make the work easy to understand', paragraphs: ['A recruiter or collaborator should be able to understand my background, explore a real project, and find a practical next step without navigating a complicated interface.', 'The revised structure places project evidence alongside the design: GovCare is the lead case study, alongside Tenuli Auto Care and cross-platform project work.'] },
       { id: 'contribution', title: 'My contribution', items: ['Developed and maintained the React, TypeScript, and Vite portfolio.', 'Built responsive interfaces, accessible navigation, project case studies, and theme persistence.', 'Implemented project filtering, contact validation, and downloadable CVs.'] },
-      { id: 'implemented', title: 'What changed in this edition', items: ['Typed content files for profile, skills, education, and case studies.', 'Five dedicated case-study routes with project search and category filtering.', 'Complete Midnight Graphite and Porcelain Blue themes.', 'System theme preference with a persistent manual override.', 'Accessible navigation, project filters, focus states, and mobile menu.', 'Supplied CV downloads, real contact links, and an honest email handoff.', 'Page-specific metadata, canonical URLs, structured data, a sitemap, and a social sharing image.', 'Real project screenshots, an actual portfolio capture, and supplied portrait, with responsive presentation and reserved image dimensions. Currently Learning dashboard, completed certificate gallery, leadership timeline, and interactive research architecture.'] },
+      { id: 'implemented', title: 'What changed in this edition', items: ['Typed content files for profile, skills, education, and case studies.', 'Dedicated case-study routes with project search and category filtering.', 'Complete Midnight Graphite and Porcelain Blue themes.', 'System theme preference with a persistent manual override.', 'Accessible navigation, project filters, focus states, and mobile menu.', 'Supplied CV downloads, real contact links, and an honest email handoff.', 'Page-specific metadata, canonical URLs, structured data, a sitemap, and a social sharing image.', 'Real project screenshots, an actual portfolio capture, and supplied portrait, with responsive presentation and reserved image dimensions. Currently Learning dashboard, completed certificate gallery, leadership timeline, and interactive research architecture.'] },
       { id: 'architecture', title: 'Simple by design', paragraphs: ['React components render typed content. React Router owns page navigation, while CSS tokens define both themes. The production output is static and can be hosted without a database or account system.', 'The source includes a small Node static server so the included production build can be previewed after extraction. Netlify configuration and an optional Netlify Forms mode are retained for deployment.'] },
       { id: 'screenshots', title: 'The actual portfolio interface', paragraphs: ['The image above is an actual screenshot captured from this portfolio build. It shows the desktop dark theme, personal branding, real project interfaces, and availability.'] },
       { id: 'learning', title: 'Design decisions that serve the reader', paragraphs: ['The redesign replaces percentage-based skill ratings with experience descriptions, and removes distracting typing and tilt effects. Real project screenshots and my portrait are used alongside an actual capture of this portfolio. Interface screenshots are distinguished from verified deployment outcomes.', 'The theme system responds to system changes until a manual choice is made. Reduced-motion settings, semantic sections, and keyboard access are built into the interaction model.'] },
