@@ -10,7 +10,7 @@ export default function DigitalHealth() {
   const current = researchStages[selected];
   return <section id="research" className="section research-section" aria-labelledby="research-title"><div className="container">
     <div className="section-heading heading-inline"><div><span className="eyebrow">05 / AI & DIGITAL HEALTH</span><h2 id="research-title">Where healthcare<br/>meets intelligent software<span>.</span></h2></div><p>Research grounded in real workflows.<br/>Designed to support human decisions.</p></div>
-    <div className="research-intro"><p>My HICT background connects electronic health records, healthcare data privacy, and intelligent information systems. In GovCare, I’m exploring CKD clinical decision support, explainable AI, and FHIR R4 interoperability.</p><Link to="/projects/govcare#research" className="text-link">Explore the research scope <ArrowUpRight size={17}/></Link></div>
+    <div className="research-intro"><p>My HICT background connects electronic health records, healthcare data privacy, and intelligent information systems. In GovCare, I’m exploring CKD clinical decision support, explainable AI, and FHIR R4 interoperability.</p><Link to="/projects/govcare/#research" className="text-link">Explore the research scope <ArrowUpRight size={17}/></Link></div>
     <div className="research-diagram"><div className="diagram-heading"><span className="eyebrow">CONCEPTUAL END-TO-END ARCHITECTURE</span><span>Select a stage to explore</span></div>
       <div className="research-stages" role="group" aria-label="Explore healthcare architecture">{researchStages.map((stage, index) => {
         const Icon = icons[stage.icon];

@@ -22,9 +22,9 @@ export default function ProjectVisual({ id, large = false }: { id: ProjectId; la
       {'windowTitle' in content ? (
         <div className="browser-window">
           {id !== 'jmsaveit' && <BrowserBar text={content.windowTitle}/>}
-          <SuppliedImage image={media[id]}/>
+          <SuppliedImage image={media[id]} priority={large}/>
         </div>
-      ) : <><div className="screenshot-phone"><SuppliedImage image={media[id]}/></div><div className="screenshot-summary"><span className="eyebrow">{content.label}</span><h4>{content.title}</h4><p>{content.detail}</p><span className="screenshot-origin">Supplied project screenshot</span></div></>}
+      ) : <><div className="screenshot-phone"><SuppliedImage image={media[id]} priority={large}/></div><div className="screenshot-summary"><span className="eyebrow">{content.label}</span><strong className="screenshot-title">{content.title}</strong><p>{content.detail}</p><span className="screenshot-origin">Supplied project screenshot</span></div></>}
     </div>
     <figcaption>{large ? <><span>{content.caption}</span><a href={media[id].src} target="_blank" rel="noopener noreferrer">Open full image <ArrowUpRight size={14}/></a></> : 'preview' in content ? content.preview : 'Supplied project screenshot'}</figcaption>
   </figure>;

@@ -39,7 +39,7 @@
 .supplied-project .screenshot-phone .supplied-image { border-radius: 12px; }
 .screenshot-summary { max-width: 225px; }
 .screenshot-summary .eyebrow { font-size: 7px; letter-spacing: 1.2px; line-height: 1.7; }
-.screenshot-summary h4 { font-size: 25px; line-height: 1.2; letter-spacing: -.9px; margin: 12px 0; }
+.screenshot-summary .screenshot-title { display: block; font-weight: 650; font-size: 25px; line-height: 1.2; letter-spacing: -.9px; margin: 12px 0; }
 .screenshot-summary p { font-size: 10px; line-height: 1.8; }
 .screenshot-origin { display: block; font-size: 7px; color: var(--accent); margin-top: 20px; }
 .supplied-project > figcaption { position: static; background: none; border-radius: 0; padding: 0; font-size: 8px; color: var(--muted); line-height: 1.7; }
@@ -49,7 +49,7 @@
 .supplied-project.visual-large .screenshot-phone .supplied-image { border-radius: 23px; }
 .supplied-project.visual-large .supplied-project-layout { gap: 60px; }
 .supplied-project.visual-large .screenshot-summary { max-width: 325px; }
-.supplied-project.visual-large .screenshot-summary h4 { font-size: 40px; }
+.supplied-project.visual-large .screenshot-summary .screenshot-title { font-size: 40px; }
 .supplied-project.visual-large .screenshot-summary p { font-size: 13px; }
 .supplied-project.visual-large .screenshot-summary .eyebrow { font-size: 9px; }
 .supplied-project.visual-large .screenshot-origin { font-size: 10px; }
@@ -77,7 +77,7 @@
   .about-profile strong { font-size: 16px; }
   .supplied-project { padding: 22px; }
   .supplied-project-layout { gap: 18px; }
-  .screenshot-summary h4 { font-size: 22px; }
+  .screenshot-summary .screenshot-title { font-size: 22px; }
   .additional-preview { gap: 35px; }
 }
 @media (max-width: 760px) {
@@ -98,7 +98,7 @@
   .supplied-project.visual-large .supplied-project-layout { flex-direction: column; gap: 26px; }
   .supplied-project.visual-large .screenshot-phone { width: min(100%, 260px); }
   .supplied-project.visual-large .screenshot-summary { text-align: center; padding-bottom: 10px; }
-  .supplied-project.visual-large .screenshot-summary h4 { font-size: 30px; }
+  .supplied-project.visual-large .screenshot-summary .screenshot-title { font-size: 30px; }
   .supplied-project.visual-large .screenshot-summary p { font-size: 12px; }
   .supplied-project.visual-large > figcaption { flex-direction: column; gap: 12px; font-size: 10px; }
   .additional-preview { grid-template-columns: 1fr; gap: 0; }
@@ -119,7 +119,7 @@
   .supplied-project { padding: 18px; }
   .supplied-project-layout { gap: 17px; }
   .supplied-project .screenshot-phone { width: 99px; }
-  .screenshot-summary h4 { font-size: 20px; }
+  .screenshot-summary .screenshot-title { font-size: 20px; }
   .screenshot-summary p { font-size: 9px; }
   .screenshot-summary .eyebrow { font-size: 6px; }
   .screenshot-origin { display: none; }

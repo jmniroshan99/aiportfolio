@@ -8,6 +8,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import { usePageMetadata } from './hooks/usePageMetadata';
 
 function NavigationEffects() {
+  usePageMetadata();
   const { pathname, hash } = useLocation();
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -21,7 +22,6 @@ function NavigationEffects() {
 }
 
 function ThankYou() {
-  usePageMetadata('Contact | JM Niroshan', 'Contact JM Niroshan about projects and opportunities.');
   return <main id="main-content" tabIndex={-1} className="container missing-page"><span className="eyebrow">LET’S CONNECT</span><h1>Thanks for<br/>reaching out.</h1><p>This page does not confirm delivery. The contact form shows the submission result, or you can email me directly.</p><Link to="/#contact" className="button primary">Return to contact →</Link></main>;
 }
 
