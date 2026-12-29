@@ -1,4 +1,4 @@
-﻿# JM Niroshan - AI Full Stack Developer Portfolio
+﻿# JM Niroshan | Software Engineer in Sri Lanka
 
 An upgrade of the existing React, TypeScript, and Vite portfolio. It includes seven project case studies, searchable project filters, persistent dark/light themes, a learning dashboard, completed certifications, digital-health research, leadership, and the latest supplied CV.
 
@@ -57,8 +57,12 @@ Optional Netlify Forms support is preserved. Enable form detection on Netlify, s
 - Build command: `npm run build`
 - Publish directory: `dist`
 - Node: 22.12 or newer; the retained configuration selects Node 22.
-- Site origin defaults to `https://jmniroshanai.netlify.app`. Set `SITE_URL` to override it for another domain.
+- Site origin defaults to `https://jmniroshanai.netlify.app`. To override it for another domain, set `SITE_URL` in the build environment or a Vite environment file such as `.env.production`. The shell value takes precedence. Only the HTTP or HTTPS origin is used.
 
-The build prerenders every route with page-specific titles/descriptions, canonical URLs, Open Graph metadata, and JSON-LD. It always generates `sitemap.xml` and a robots sitemap reference. Known directories are served directly by Netlify; the retained catch-all returns `404.html` with HTTP 404. React Router handles internal navigation.
+The build and React Router use the same page metadata from `src/data/seo.ts`. The homepage and case studies have canonical URLs, social previews and JSON-LD. The build exports the visible portrait crop from the original PNG for the homepage preview and Person record. If you replace the photo, keep the PNG and WebP aligned with the crop in `src/data/media.ts`.
+
+The build generates `sitemap.xml` from the public canonical URLs and links it from `robots.txt`. The thank-you page and 404 document use `noindex` and stay out of the sitemap. Netlify serves known directories directly and returns `404.html` with HTTP 404 for unknown paths.
+
+To inspect the UTF-8 metadata in Windows PowerShell, use `Get-Content -Encoding UTF8 src/data/seo.ts` or `Get-Content -Encoding UTF8 dist/index.html -TotalCount 24`. Older PowerShell versions can display incorrect punctuation when they use the system's default code page.
 
 `npm run check` runs ESLint, strict TypeScript, the production build, prerendering, and local link/asset/anchor/PDF/metadata checks. `docs/UPGRADE_NOTES.md` records browser validation and remaining external setup. Deployment and push operations are separate from these local source changes.

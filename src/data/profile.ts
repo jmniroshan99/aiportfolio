@@ -1,6 +1,6 @@
 export const profile = {
   name: 'JM Niroshan',
-  title: 'AI Full Stack Developer',
+  title: 'Software Engineer | Full-Stack Web & Mobile Developer',
   location: 'Sri Lanka',
   email: 'jmniroshan99@gmail.com',
   phone: '+94 71 188 6467',
@@ -50,7 +50,7 @@ export const skillGroups: SkillGroup[] = [
     description: 'Responsive web applications built around reusable components, clear navigation, and practical user workflows.',
     sets: [{ level: 'project', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Vite', 'HTML5', 'CSS3', 'Responsive UI'] }],
     applications: ['Reusable components, responsive layouts, and accessible navigation.', 'Form validation, theme systems, and API-connected dashboards.'],
-    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'NurseFlow', href: '/projects/nurseflow' }, { label: 'This portfolio', href: '/projects/portfolio' }],
+    projects: [{ label: 'GovCare', href: '/projects/govcare/' }, { label: 'NurseFlow', href: '/projects/nurseflow/' }, { label: 'This portfolio', href: '/projects/portfolio/' }],
   },
   {
     name: 'Mobile & cross-platform', icon: 'mobile', featured: true,
@@ -60,21 +60,21 @@ export const skillGroups: SkillGroup[] = [
       { level: 'foundation', skills: ['Kotlin'] },
     ],
     applications: ['QR-based item identification and inventory interfaces.', 'Loading/startup debugging and vehicle-policy workflows.'],
-    projects: [{ label: 'InsureDrive', href: '/projects/insuredrive' }, { label: 'FIHST Inventory', href: '/projects/fihst' }],
+    projects: [{ label: 'InsureDrive', href: '/projects/insuredrive/' }, { label: 'FIHST Inventory', href: '/projects/fihst/' }],
   },
   {
     name: 'Backend & API development', icon: 'api',
     description: 'Connecting application interfaces to server-side logic, authenticated APIs, and workflow operations.',
     sets: [{ level: 'project', skills: ['Java', 'Spring Boot', 'Node.js', 'NestJS', 'PHP', 'REST APIs', 'API integration', 'Supabase Edge Functions'] }],
     applications: ['Frontend-to-backend integration and role-aware application workflows.', 'Patient, visit, queue, vehicle, and policy operations.', 'Starting a local NestJS API from a C# Windows desktop app.'],
-    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }, { label: 'JMSaveIt', href: '/projects/jmsaveit' }],
+    projects: [{ label: 'GovCare', href: '/projects/govcare/' }, { label: 'InsureDrive', href: '/projects/insuredrive/' }, { label: 'JMSaveIt', href: '/projects/jmsaveit/' }],
   },
   {
     name: 'Databases & secure access', icon: 'database',
     description: 'Relational data, authentication, file storage, and permissions that follow the application workflow.',
     sets: [{ level: 'project', skills: ['PostgreSQL', 'SQLite', 'SQL', 'Better Auth', 'Supabase Auth', 'Supabase Storage', 'Row-level security (RLS)', 'Role-based access (RBAC)', 'Schema migrations'] }],
     applications: ['Relational schema changes, access rules, and document workflows.', 'Separate visit/queue identifiers and support for multiple patient tokens.'],
-    projects: [{ label: 'GovCare', href: '/projects/govcare' }, { label: 'InsureDrive', href: '/projects/insuredrive' }],
+    projects: [{ label: 'GovCare', href: '/projects/govcare/' }, { label: 'InsureDrive', href: '/projects/insuredrive/' }],
   },
   {
     name: 'AI integration & digital health', icon: 'ai',
@@ -84,7 +84,7 @@ export const skillGroups: SkillGroup[] = [
       { level: 'learning', skills: ['Python', 'Machine learning fundamentals', 'Explainable AI research', 'CKD decision-support integration', 'FHIR R4 mapping'] },
     ],
     applications: ['Exploring clinician-support workflows and healthcare data interoperability.', 'Keeping research, implementation, and validation limits clear.'],
-    projects: [{ label: 'GovCare research scope', href: '/projects/govcare#research' }, { label: 'NurseFlow', href: '/projects/nurseflow' }],
+    projects: [{ label: 'GovCare research scope', href: '/projects/govcare/#research' }, { label: 'NurseFlow', href: '/projects/nurseflow/' }],
   },
   {
     name: 'Cloud & DevOps', icon: 'tools',
@@ -95,7 +95,7 @@ export const skillGroups: SkillGroup[] = [
       { level: 'learning', skills: ['Google Kubernetes Engine', 'AWS'] },
     ],
     applications: ['API checks, Git-based changes, and systematic debugging.', 'Build verification and diagnosing startup or loading issues.'],
-    projects: [{ label: 'This portfolio', href: '/projects/portfolio' }, { label: 'FIHST Inventory', href: '/projects/fihst' }],
+    projects: [{ label: 'This portfolio', href: '/projects/portfolio/' }, { label: 'FIHST Inventory', href: '/projects/fihst/' }],
   },
 ];
 

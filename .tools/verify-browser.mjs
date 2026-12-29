@@ -65,7 +65,7 @@ try {
       assert.equal(await page.getByRole('link',{name:'Read NurseFlow case study'}).count(),1);
       await page.getByRole('button',{name:'Desktop Applications',exact:true}).click();
       assert.deepEqual(await page.locator('.project-card h3').allTextContents(),['JMSaveIt']);
-      assert.equal(await page.getByRole('link',{name:'Read JMSaveIt case study'}).getAttribute('href'),'/projects/jmsaveit');
+      assert.equal(await page.getByRole('link',{name:'Read JMSaveIt case study'}).getAttribute('href'),'/projects/jmsaveit/');
       await page.getByRole('searchbox',{name:'Search projects',exact:true}).fill('FFmpeg');
       assert.equal(await page.locator('.project-card').count(),1);
       // Interactive research and expandable skill applications.

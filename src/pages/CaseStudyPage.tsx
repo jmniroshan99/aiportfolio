@@ -1,7 +1,6 @@
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Braces, Database, Github, Layers3, Monitor, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { projects, type Project, type ProjectId } from '../data/projects';
-import { usePageMetadata } from '../hooks/usePageMetadata';
 import ProjectVisual from '../components/ProjectVisual';
 import NotFoundPage from './NotFoundPage';
 
@@ -31,7 +30,6 @@ export default function CaseStudyPage() {
 }
 
 function ProjectStudy({ project }: { project: Project }) {
-  usePageMetadata(`${project.name} — Case Study | JM Niroshan`, project.summary);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return <main id="main-content" tabIndex={-1} className="page-enter" key={project.id}>
     <section className="case-hero container"><Link to="/#projects" className="back-link"><ArrowLeft size={17}/> All projects</Link><div className="case-title-row"><span className="eyebrow">{project.number} / {project.category}</span><span className="status-pill"><i/>{project.status}</span></div><h1>{project.name}<span>.</span></h1><p className="case-subtitle">{project.title}</p><p className="case-summary">{project.summary}</p><div className="case-info"><div><span>MY FOCUS</span><strong>{project.role}</strong></div><div><span>TECHNOLOGIES</span><div className="tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div></div></div><ProjectVisual id={project.id} large/>
@@ -45,6 +43,6 @@ function ProjectStudy({ project }: { project: Project }) {
       </section>)}
       {project.id === 'govcare' && <div className="evidence-note"><span className="eyebrow">EVIDENCE & SCOPE</span><p>Architecture and selected workflow details were checked against the public repository. Personal contributions and research experience are based on the supplied CVs. This portfolio is not a clinical validation report.</p><a href="https://github.com/jmniroshan99/govcare-ehr-system/tree/4f8bbba4b3208e0922a425b412d8ac3a1180af7b" target="_blank" rel="noopener noreferrer">Reviewed source snapshot <ArrowUpRight size={14}/></a></div>}
     </div></div>
-    <section className="next-project"><div className="container"><div><span className="eyebrow">KEEP EXPLORING</span><Link to={`/projects/${next.id}`}><h2>{next.name}</h2><ArrowRight size={38}/></Link><p>{next.category}</p></div><Link className="button secondary" to="/#contact">Discuss a project <ArrowUpRight size={18}/></Link></div></section>
+    <section className="next-project"><div className="container"><div><span className="eyebrow">KEEP EXPLORING</span><Link to={`/projects/${next.id}/`}><h2>{next.name}</h2><ArrowRight size={38}/></Link><p>{next.category}</p></div><Link className="button secondary" to="/#contact">Discuss a project <ArrowUpRight size={18}/></Link></div></section>
   </main>;
 }
